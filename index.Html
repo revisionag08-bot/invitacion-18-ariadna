@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis 18 - Ariadna Zoe</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Fuente elegante -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<video autoplay muted loop playsinline class="video-fondo">
+<source src="./Imagenes/Fondo 1.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+
+<div class="container">
+
+    <div class="envelope">✉️</div>
+
+<h1>Mis 18</h1>
+
+<h2 class="nombre">Ariadna Zoé</h2>
+
+<p>
+Te invito a celebrar conmigo este día inolvidable
+</p>
+
+<div class="info">
+<p>📅 16 Mayo 2026</p>
+<p>⏰ 5:00 PM</p>
+<p>
+📍 
+<a href="https://www.google.com/maps/search/?api=1&query=Estado+de+Zacatecas+251+Providencia+Gustavo+A+Madero+CDMX"
+target="_blank">
+Salon de evento 
+</a>
+</p>
+</div>
+
+<div class="contador">
+⏳ <span id="countdown"></span>
+</div>
+
+</div>
+
+<div class="recuerdos">
+
+<h3>Momentos Especiales</h3>
+
+<div class="galeria">
+
+<div class="foto">
+<img src="./Imagenes/foto1.jpeg">
+</div>
+
+<div class="foto">
+<img src="./Imagenes/foto2.jpeg">
+</div>
+
+<div class="foto">
+<img src="./Imagenes/foto3.jpeg">
+</div>
+
+<div class="foto">
+<img src="./Imagenes/foto4.jpeg">
+</div>
+
+<div class="foto">
+<img src="./Imagenes/foto5.jpeg">
+</div>
+
+<div class="foto">
+<img src="./Imagenes/foto6.jpeg">
+</div>
+
+</div>
+
+</div>
+
+<div class="luces">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<script>
+
+/* CONTADOR */
+
+const fechaEvento = new Date("May 16, 2026 17:00:00").getTime();
+
+setInterval(function(){
+
+let ahora = new Date().getTime();
+let diferencia = fechaEvento - ahora;
+
+let dias = Math.floor(diferencia/(1000*60*60*24));
+let horas = Math.floor((diferencia%(1000*60*60*24))/(1000*60*60));
+let minutos = Math.floor((diferencia%(1000*60*60))/(1000*60));
+let segundos = Math.floor((diferencia%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+dias+" días "+horas+"h "+minutos+"m "+segundos+"s";
+
+},1000);
+
+
+/* CONFETI */
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti=[];
+
+for(let i=0;i<80;i++){
+
+confetti.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*6+4,
+d:Math.random()*150,
+color:"hsl("+Math.random()*360+",100%,50%)"
+
+});
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+for(let i=0;i<confetti.length;i++){
+
+let c=confetti[i];
+
+ctx.fillStyle=c.color;
+ctx.fillRect(c.x,c.y,c.r,c.r);
+
+c.y+=2;
+
+if(c.y>canvas.height){
+
+c.y=-10;
+c.x=Math.random()*canvas.width;
+
+}
+
+}
+
+}
+
+setInterval(draw,20);
+
+</script>
+
+</body>
+</html>

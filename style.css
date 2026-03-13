@@ -1,0 +1,314 @@
+body{
+margin:0;
+font-family:'Segoe UI', sans-serif;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* VIDEO */
+
+.video-fondo{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+/* SOMBRA */
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:linear-gradient(
+to bottom,
+rgba(0,0,0,0.2),
+rgba(0,0,0,0.6)
+);
+
+z-index:-1;
+}
+
+/* TARJETA */
+
+.container{
+max-width:600px;
+margin:auto;
+margin-top:120px;
+padding:40px;
+
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(10px);
+
+border-radius:20px;
+
+border:2px solid rgba(255,215,0,0.4);
+
+box-shadow:
+0 0 30px rgba(0,0,0,0.7),
+0 0 20px gold;
+}
+
+/* TITULO */
+
+h1{
+font-size:45px;
+
+text-shadow:
+0 0 10px white,
+0 0 20px #1E3E71;
+}
+
+/* NOMBRE */
+
+.nombre{
+font-family:'Great Vibes', cursive;
+font-size:60px;
+
+color:#1E3E71;
+
+text-shadow:
+0 0 10px gold,
+0 0 30px gold;
+}
+
+/* INFO */
+
+.info p{
+font-size:20px;
+text-shadow:0 0 10px black;
+}
+
+/* LINKS */
+
+.info a{
+color:white;
+text-decoration:none;
+transition:0.3s;
+}
+
+.info a:hover{
+color:gold;
+}
+
+/* CONTADOR */
+
+.contador{
+margin-top:25px;
+font-size:26px;
+
+color:white;
+
+text-shadow:0 0 30px gold;
+
+background:linear-gradient(
+45deg,
+rgba(0,0,0,0.7),
+rgba(40,0,80,0.7)
+);
+
+border:2px solid gold;
+
+box-shadow:
+0 0 15px gold,
+0 0 40px rgba(255,215,0,0.4);
+
+font-weight:bold;
+
+padding:15px;
+border-radius:10px;
+}
+
+/* SOBRE */
+
+.envelope{
+font-size:70px;
+text-align:center;
+margin-top:40px;
+
+animation:flotar 3s ease-in-out infinite;
+}
+
+/* LUCES */
+
+.luces span{
+position:absolute;
+
+width:6px;
+height:6px;
+
+background:white;
+
+border-radius:50%;
+
+box-shadow:
+0 0 10px white,
+0 0 20px gold;
+
+animation:flotarLuz 8s linear infinite;
+}
+
+.luces span:nth-child(1){left:10%;}
+.luces span:nth-child(2){left:30%;}
+.luces span:nth-child(3){left:50%;}
+.luces span:nth-child(4){left:70%;}
+.luces span:nth-child(5){left:90%;}
+
+/* ANIMACIONES */
+
+@keyframes flotar{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+
+@keyframes flotarLuz{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+
+50%{opacity:1;}
+
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+/* CONFETTI */
+
+#confetti{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:1;
+}
+
+/* CONTENEDOR RECUERDOS */
+
+.recuerdos{
+margin-top:10px;
+padding-top:40px;
+position:relative;
+}
+
+/* BARRA DE DONDE CUELGAN */
+
+.recuerdos h3::after{
+content:"";
+display:block;
+
+width:80%;
+height:3px;
+
+margin:15px auto 50px auto;
+
+background:linear-gradient(
+to right,
+#ffffff,
+#1E3E71,
+#ffffff
+);
+
+box-shadow:0 0 15px gold;
+border-radius:10px;
+}
+
+/* TITULO */
+
+.recuerdos h3{
+font-size:34px;
+color:gold;
+
+margin-top:30px;
+margin-bottom:50px;
+
+text-shadow:
+0 0 10px gold,
+0 0 20px gold;
+}
+
+/* GALERIA */
+
+.galeria{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:60px;
+margin-top:20px;
+}
+
+/* FOTO */
+
+.foto{
+position:relative;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+
+animation:balanceo 4s ease-in-out infinite;
+}
+
+/* CUERDA */
+
+.foto::before{
+content:"";
+
+position:absolute;
+
+top:-50px;
+
+width:3px;
+height:60px;
+
+background:linear-gradient(white,transparent);
+}
+
+/* IMAGEN */
+
+.foto img{
+width:140px;
+height:140px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:3px solid gold;
+
+box-shadow:
+0 0 15px gold,
+0 0 30px rgba(255,215,0,0.6);
+
+transition:0.4s;
+}
+
+/* HOVER */
+
+.foto img:hover{
+transform:scale(1.1) rotate(3deg);
+
+box-shadow:
+0 0 25px gold,
+0 0 60px gold;
+}
+
+/* ANIMACION BALANCEO */
+
+@keyframes balanceo{
+0%{transform:rotate(-2deg);}
+50%{transform:rotate(2deg);}
+100%{transform:rotate(-2deg);}
+}
